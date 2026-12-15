@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { BrandLogo } from "@/components/branding/brand-logo";
+import { CurrentYear } from "@/components/layout/current-year";
 
 export function SiteFooter() {
   return (
@@ -27,7 +28,7 @@ export function SiteFooter() {
           </Link>
 
           <p className="text-xs text-foreground/40">
-            © {new Date().getFullYear()} Spare Time. Fictional venue.
+            © <CurrentYear /> Spare Time. Fictional venue.
           </p>
         </div>
       </div>
