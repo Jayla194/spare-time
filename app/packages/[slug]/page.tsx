@@ -8,6 +8,10 @@ type PackagePageProps = {
     params:Promise<{ slug: string }>;
 };
 
+export function generateStaticParams() {
+    return packages.map(({ slug }) => ({ slug }));
+}
+
 export default async function PackagePage({ params }: PackagePageProps) {
     const { slug } = await params;
     const selectedPackage = packages.find((pkg) => pkg.slug === slug);
