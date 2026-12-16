@@ -11,18 +11,18 @@ export default function Home() {
       <main className="flex-1">
 
         {/* HERO */}
-        <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
+        <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-15 lg:grid-cols-2 lg:py-28">
 
           <div className="space-y-8">
-            <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-wider text-brand-cyan">
-              <span className="h-2 w-2 rounded-full bg-brand-pink" />
+            <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-wider text-brand-lime">
+              <span className="h-2 w-2 rounded-full bg-brand-red" />
               Your next night out starts here
             </p>
 
             <h1 className="font-heading text-6xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
               LESS
               <br />
-              <span className="text-brand-pink">SCROLLING.</span>
+              <span className="text-brand-red">SCROLLING.</span>
               <br />
               MORE
               <br />
@@ -37,15 +37,15 @@ export default function Home() {
 
             <div className="flex flex-wrap items-center gap-6 pt-2">
               <Link
-                href="#packages"
-                className="bg-brand-pink px-8 py-4 font-bold text-white transition-colors hover:bg-brand-pink/80"
+                href="book"
+                className="arcade-button bg-brand-red px-8 py-4 font-bold text-white shadow-[0_0_24px_rgba(255,49,90,0.2)] hover:bg-brand-red/80"
               >
                 BOOK YOUR LANE →
               </Link>
 
               <Link
-                href="#experiences"
-                className="font-bold text-brand-cyan transition-colors hover:text-white"
+                href="experiences"
+                className="font-bold text-brand-lime transition-colors hover:text-white"
               >
                 Explore the fun →
               </Link>
@@ -55,34 +55,43 @@ export default function Home() {
           {/* BOWLING GRAPHIC */}
           <div className="relative flex aspect-square w-full items-center justify-center">
 
-            <div className="absolute h-[75%] w-[75%] rounded-full border-[18px] border-brand-pink/10" />
+            <div className="absolute h-[75%] w-[75%] rounded-full border-[18px] border-brand-red/10" />
 
-            <div className="relative flex h-64 w-64 items-center justify-center rounded-full border-[5px] border-brand-pink bg-card shadow-[0_0_45px_rgba(247,37,133,0.25)] sm:h-80 sm:w-80">
+            <div className="neon-ring relative flex h-64 w-64 items-center justify-center rounded-full border-4 border-brand-red bg-card sm:h-80 sm:w-80">
 
               {/* Bowling ball finger holes */}
               <div className="absolute left-35 top-13 h-5 w-5 rounded-full bg-background" />
               <div className="absolute left-45 top-[17%] h-5 w-5 rounded-full bg-background" />
               <div className="absolute left-40 top-20 h-5 w-5 rounded-full bg-background" />
 
-              <span className="relative z-10 rotate-[-12deg] font-heading text-4xl font-bold text-brand-cyan sm:text-5xl">
+              <span className="relative z-10 rotate-[-12deg] font-heading text-4xl font-bold text-brand-lime sm:text-5xl">
                 STRIKE!
               </span>
             </div>
 
-            <span className="absolute right-[8%] top-[15%] font-heading text-6xl text-brand-yellow">
+            <span className="absolute right-[8%] top-[15%] font-heading text-6xl text-brand-lime">
               ✳
             </span>
 
-            <span className="absolute bottom-[15%] left-[8%] font-heading text-5xl text-brand-cyan">
+            <span className="absolute bottom-[15%] left-[8%] font-heading text-5xl text-brand-lime">
               +
             </span>
           </div>
         </section>
 
-        {/* BRAND STRIP */}
-        <div className="border-y-2 border-background bg-brand-yellow py-4 text-center font-bold uppercase tracking-widest text-background">
-          BOWL • PLAY • COMPETE • REPEAT • BOWL • PLAY • COMPETE • REPEAT
-        </div>
+       {/* BRAND STRIP */}
+<div className="overflow-hidden border-y-2 border-background bg-brand-lime py-4 text-background">
+  <div className="animate-marquee flex w-max whitespace-nowrap font-bold uppercase tracking-widest">
+    {[1, 2, 3, 4, 5].map((item) => (
+      <div key={item} className="flex shrink-0 items-center px-8">
+        BOWL <span className="mx-4">•</span>
+        PLAY <span className="mx-4">•</span>
+        COMPETE <span className="mx-4">•</span>
+        REPEAT <span className="mx-4">•</span>
+      </div>
+    ))}
+  </div>
+</div>
 
         {/* EXPERIENCES */}
         <section
@@ -90,24 +99,24 @@ export default function Home() {
           className="mx-auto max-w-7xl px-6 py-24"
         >
           <div className="mb-12 max-w-xl">
-            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-brand-cyan">
+            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-brand-lime">
               More than just a game
             </p>
 
             <h2 className="font-heading text-5xl font-bold sm:text-6xl">
               PICK YOUR{" "}
-              <span className="text-brand-pink">PLAYGROUND.</span>
+              <span className="text-brand-red">PLAYGROUND.</span>
             </h2>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
 
             {/* BOWLING */}
-            <article className="group overflow-hidden border border-white/10 bg-card transition-colors hover:border-brand-pink/70">
+            <article className="experience-card experience-card--bowling group overflow-hidden border border-white/10 bg-card">
 
               <div className="h-56 overflow-hidden bg-background">
-                <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-pink/20 to-background">
-                  <span className="font-heading text-7xl font-bold text-brand-pink transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-red/20 to-background">
+                  <span className="font-heading text-7xl font-bold text-brand-red transition-transform duration-300 group-hover:scale-110">
                     STRIKE!
                   </span>
                 </div>
@@ -127,19 +136,19 @@ export default function Home() {
 
                 <Link
                   href="/packages"
-                  className="inline-block pt-2 font-bold text-brand-pink transition-colors hover:text-white"
+                  className="inline-block pt-2 font-bold text-brand-red transition-colors hover:text-white"
                 >
-                  FIND YOUR LANE →
+                  FIND YOUR LANE <span className="card-arrow">→</span>
                 </Link>
               </div>
             </article>
 
             {/* ARCADE */}
-            <article className="group overflow-hidden border border-white/10 bg-card transition-colors hover:border-brand-cyan/70">
+            <article className="experience-card experience-card--arcade group overflow-hidden border border-white/10 bg-card">
 
               <div className="h-56 overflow-hidden bg-background">
-                <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-cyan/20 to-background">
-                  <span className="font-heading text-7xl font-bold text-brand-cyan transition-transform duration-300 group-hover:scale-110">
+                <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-lime/20 to-background">
+                  <span className="font-heading text-7xl font-bold text-brand-lime transition-transform duration-300 group-hover:scale-110">
                     GAME ON!
                   </span>
                 </div>
@@ -158,10 +167,10 @@ export default function Home() {
                 </p>
 
                 <Link
-                  href="/packages"
-                  className="inline-block pt-2 font-bold text-brand-cyan transition-colors hover:text-white"
+                  href="/experiences"
+                  className="inline-block pt-2 font-bold text-brand-lime transition-colors hover:text-white"
                 >
-                  EXPLORE THE ARCADE →
+                  EXPLORE THE ARCADE <span className="card-arrow">→</span>
                 </Link>
               </div>
             </article>
@@ -179,13 +188,13 @@ export default function Home() {
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
 
               <div className="max-w-xl">
-                <p className="mb-3 text-sm font-bold uppercase tracking-wider text-brand-cyan">
+                <p className="mb-3 text-sm font-bold uppercase tracking-wider text-brand-lime">
                   Your night, your way
                 </p>
 
                 <h2 className="font-heading text-5xl font-bold sm:text-6xl">
                   READY TO
-                  <span className="text-brand-pink"> PLAY?</span>
+                  <span className="text-brand-red"> PLAY?</span>
                 </h2>
 
                 <p className="mt-5 max-w-md leading-7 text-foreground/65">
@@ -196,13 +205,13 @@ export default function Home() {
 
               <Link
                 href="/packages"
-                className="border-2 border-brand-cyan px-8 py-4 font-bold text-brand-cyan transition-colors hover:bg-brand-cyan hover:text-background"
+                className="border-2 border-brand-lime px-8 py-4 font-bold text-brand-lime transition-colors hover:bg-brand-lime hover:text-background"
               >
                 VIEW ALL PACKAGES →
               </Link>
             </div>
 
-            <div className="mt-16 border-l-4 border-brand-pink pl-6">
+            <div className="mt-16 border-l-4 border-brand-red pl-6">
               <p className="font-heading text-2xl font-semibold sm:text-3xl">
                 The best nights aren't planned. They're booked.
               </p>

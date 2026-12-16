@@ -3,7 +3,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+
 
 /* =========================================
    1. DESIGN TOKENS
@@ -11,62 +11,59 @@
 
 :root {
   /* Brand primitives */
-  --brand-violet: #9B5DE5;
-  --brand-pink: #F72585;
-  --brand-cyan: #00E5FF;
-  --brand-yellow: #FEE440;
+  --brand-violet: #873BFF;
+  --brand-red: #FF315A;
+  --brand-lime: #D5FF38;
 
   /* Backgrounds */
- --background: #100D18;
-  --foreground: #F8F4FF;
-  --card: #1C1728;
-  --card-foreground: #F8F4FF;
-  --popover: #1c1b2b;
-  --popover-foreground: #f5f0ff;
-
-  /* Brand effects */
-  --brand-glow: 0 0 18px rgb(155 93 229 / 35%);
-  --brand-glow-pink: 0 0 18px rgb(247 37 133 / 35%);
+  --background: #100B20;
+  --foreground: #F5F2FF;
+  --card: #28134A;
+  --card-foreground: #F5F2FF;
+  --popover: #28134A;
+  --popover-foreground: #F5F2FF;
   
   /* Semantic colours */
   --primary: var(--brand-violet);
-  --primary-foreground: #ffffff;
-  --secondary: #29263a;
-  --secondary-foreground: #f5f0ff;
-  --muted: #242233;
-  --muted-foreground: #aaa5bd;
-  --accent: #332747;
-  --accent-foreground: #f5f0ff;
-  --destructive: #ef4444;
+  --primary-foreground: #F5F2FF;
+  --secondary: #35195F;
+  --secondary-foreground: #F5F2FF;
+  --muted: #211238;
+  --muted-foreground: #C2B5D8;
+  --accent: #35195F;
+  --accent-foreground: #F5F2FF;
+  --destructive: var(--brand-red);
 
   /* Interface elements */
-  --border: #353146;
-  --input: #353146;
+  --border: #4A2A72;
+  --input: #4A2A72;
   --ring: var(--brand-violet);
 
   /* Brand-specific treatments */
   --brand-glow: 0 0 8px var(--brand-violet),
-    0 0 20px rgb(139 92 246 / 35%);
-  --brand-glow-pink: 0 0 8px var(--brand-pink),
-    0 0 20px rgb(236 72 153 / 35%);
+    0 0 24px rgb(135 59 255 / 42%);
+  --brand-glow-red: 0 0 8px var(--brand-red),
+    0 0 22px rgb(255 49 90 / 38%);
+  --brand-glow-lime: 0 0 8px var(--brand-lime),
+    0 0 20px rgb(213 255 56 / 28%);
 
   /* Chart colours */
   --chart-1: var(--brand-violet);
-  --chart-2: var(--brand-pink);
-  --chart-3: var(--brand-cyan);
-  --chart-4: #a78bfa;
-  --chart-5: #f472b6;
+  --chart-2: var(--brand-red);
+  --chart-3: var(--brand-lime);
+  --chart-4: #B694FF;
+  --chart-5: #FF829A;
 
   /* Layout */
   --radius: 0.75rem;
 
   /* Sidebar */
-  --sidebar: #181725;
-  --sidebar-foreground: #f5f0ff;
+  --sidebar: #100B20;
+  --sidebar-foreground: #F5F2FF;
   --sidebar-primary: var(--brand-violet);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #29263a;
-  --sidebar-accent-foreground: #f5f0ff;
+  --sidebar-accent: #28134A;
+  --sidebar-accent-foreground: #F5F2FF;
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
@@ -104,8 +101,9 @@
   --color-ring: var(--ring);
 
   --color-brand-violet: var(--brand-violet);
-  --color-brand-pink: var(--brand-pink);
-  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-red: var(--brand-red);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-yellow: var(--brand-yellow);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -172,10 +170,166 @@
 
 .neon-text-pink {
   color: #ffffff;
-  text-shadow: var(--brand-glow-pink);
+  text-shadow: var(--brand-glow-red);
 }
 
 .neon-text-cyan {
   color: #ffffff;
-  text-shadow: var(--brand-glow-cyan);
+  text-shadow: var(--brand-glow-lime);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-20%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 15s linear infinite;
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 49, 90, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(255, 49, 90, 0.4);
+  }
+}
+
+.neon-ring {
+  animation: neon-pulse 4s ease-in-out infinite;
+}
+
+.arcade-button {
+  transition: transform 200ms ease, box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.arcade-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 0 #873BFF;
+}
+
+.arcade-button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.experience-card {
+  transition: transform 250ms ease, border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-5px);
+}
+
+.experience-card--bowling:hover {
+  border-color: #FF315A;
+  box-shadow: 0 0 18px rgba(255, 49, 90, 0.2);
+}
+
+.experience-card--arcade:hover {
+  border-color: #D5FF38;
+  box-shadow: 0 0 18px rgba(213, 255, 56, 0.18);
+}
+
+.card-arrow {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+.experience-card:hover .card-arrow {
+  transform: translateX(5px);
+}
+
+.package-card {
+  transition: transform 250ms ease, border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.package-card:hover {
+  transform: translateY(-4px);
+  border-color: #D5FF38;
+  box-shadow: 0 0 16px rgba(213, 255, 56, 0.15);
+}
+
+.package-card .package-price {
+  transition: filter 200ms ease;
+}
+
+.package-card:hover .package-price {
+  filter: brightness(1.3);
+}
+
+.booking-card {
+  transition: background-color 250ms ease, border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.booking-card--selected {
+  background-color: #35195F;
+  border-color: #D5FF38;
+  box-shadow: 0 0 16px rgba(213, 255, 56, 0.2);
+}
+
+@keyframes check-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.booking-check {
+  animation: check-appear 200ms ease-out;
+}
+
+@keyframes summary-update {
+  from {
+    opacity: 0.5;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.summary-update {
+  animation: summary-update 250ms ease-out;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

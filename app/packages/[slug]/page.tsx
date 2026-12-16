@@ -26,13 +26,13 @@ export default async function PackagePage({ params }: PackagePageProps) {
              <main className="mx-auto min-h-screen w-full max-w-5xl px-6 py-20">
         <Link
           href="/packages"
-          className="text-sm font-semibold text-brand-cyan hover:text-brand-pink"
+          className="text-sm font-semibold text-brand-lime hover:text-brand-red"
         >
           ← BACK TO PACKAGES
         </Link>
 
         <section className="mt-12 border border-white/10 bg-card p-8 sm:p-12">
-          <p className="font-semibold text-brand-cyan">
+          <p className="font-semibold text-brand-lime">
             {selectedPackage.tagline}
           </p>
 
@@ -45,7 +45,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
           </p>
 
           <div className="my-10 border-y border-white/10 py-8">
-            <p className="font-heading text-5xl font-bold text-brand-pink">
+            <p className="font-heading text-5xl font-bold text-brand-red">
               £{selectedPackage.pricePerPlayer}
               <span className="ml-2 text-base font-normal text-foreground/60">
                 per person
@@ -68,7 +68,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
           <ul className="mt-5 space-y-3">
             {selectedPackage.features.map((feature) => (
               <li key={feature} className="text-foreground/75">
-                <span className="mr-3 text-brand-cyan">✓</span>
+                <span className="mr-3 text-brand-lime">✓</span>
                 {feature}
               </li>
             ))}
@@ -76,7 +76,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
 
           <Link
             href={`/book?package=${selectedPackage.slug}`}
-            className="mt-10 inline-flex bg-brand-pink px-8 py-4 font-bold text-white transition-colors hover:bg-brand-violet"
+            className="mt-10 inline-flex bg-brand-red px-8 py-4 font-bold text-white transition-colors hover:bg-brand-violet"
           >
             CONTINUE TO BOOKING →
           </Link>

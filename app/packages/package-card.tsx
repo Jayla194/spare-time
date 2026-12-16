@@ -7,9 +7,9 @@ type PackageCardProps = {
 
 export function PackageCard({ package: pkg }: PackageCardProps) {
   return (
-    <article className="flex h-full flex-col border border-white/10 bg-card p-6 transition-colors hover:border-brand-pink/60">
+    <article className="package-card flex h-full flex-col border border-white/10 bg-card p-6">
       <div className="mb-6">
-        <p className="text-sm font-semibold text-brand-cyan">
+        <p className="text-sm font-semibold text-brand-lime">
           {pkg.tagline}
         </p>
 
@@ -23,7 +23,7 @@ export function PackageCard({ package: pkg }: PackageCardProps) {
       </div>
 
       <div className="mb-6">
-        <p className="font-heading text-4xl font-bold text-brand-pink">
+        <p className="package-price font-heading text-4xl font-bold text-brand-red">
           £{pkg.pricePerPlayer}
           <span className="ml-1 text-sm font-normal text-foreground/60">
             / person
@@ -35,7 +35,7 @@ export function PackageCard({ package: pkg }: PackageCardProps) {
       </div>
 
       <div className="mb-8">
-        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-brand-cyan">
+        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-brand-lime">
           PACKAGE INCLUDES
         </p>
 
@@ -48,7 +48,7 @@ export function PackageCard({ package: pkg }: PackageCardProps) {
 
       <Link
         href={`/packages/${pkg.slug}`}
-        className="mt-auto border border-brand-pink px-5 py-3 text-center text-sm font-bold text-brand-pink transition-colors hover:bg-brand-pink hover:text-white"
+        className="mt-auto border border-brand-red px-5 py-3 text-center text-sm font-bold text-brand-red transition-colors hover:bg-brand-red hover:text-white"
       >
         VIEW PACKAGE →
       </Link>

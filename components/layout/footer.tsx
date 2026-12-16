@@ -16,13 +16,13 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-4 md:items-end">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-cyan">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-lime">
             READY WHEN YOU ARE
           </p>
 
           <Link
             href="#packages"
-            className="font-heading text-2xl font-bold text-brand-pink transition-colors hover:text-brand-cyan"
+            className="font-heading text-2xl font-bold text-brand-red transition-colors hover:text-brand-lime"
           >
             LET'S PLAY →
           </Link>
